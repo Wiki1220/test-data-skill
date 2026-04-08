@@ -1,16 +1,22 @@
 # 测试数据生成skill
 
-这是一个面向问卷、量表和 SEM 约束生成的项目。它的核心不是“验证已有数据”，而是**按明确统计目标造数据**，并在生成过程中持续校验，直到满足条件或明确说明哪些条件无法同时满足。
+这是一个面向问卷、量表和 SEM 约束的测试数据生成工具。它用于按明确统计目标生成数据，并输出可审计的配置与结果。
 
-## 项目定位
+## 适用场景
 
-当前主线能力只有三类：
+- 问卷测试数据生成
+- 量表题项生成
+- 中介 / 调节模型下的数据生成
+- 按信度、CFA、bootstrap、参数覆盖率等条件迭代生成数据
 
-- 简单随机值生成
-- 结构化表格生成
-- 问卷 / 量表 / SEM 约束下的数据生成
+## 主要能力
 
-其中最核心的是第三类。项目支持：
+- 生成简单随机值
+- 生成结构化测试表
+- 生成问卷 / 量表 / SEM 约束数据
+- 输出 manifest，记录字段级统计、阈值、目标参数、seed、生成参数和迭代历史
+
+当前支持的统计目标包括：
 
 - `Cronbach alpha`
 - `CFA fit`
@@ -19,29 +25,6 @@
 - bootstrap 置信区间宽度
 - 参数覆盖率
 - bootstrap 稳定性
-
-项目不会声称完成因果识别。即使路径显著、bootstrap 通过，也不等于因果成立。
-
-## 当前不做的事情
-
-以下内容已经从主线里移除，避免项目定位漂移：
-
-- 机器学习 utility 目标
-- 下游模型保真一类目标
-- 通用业务表合成平台定位
-
-如果未来需要这些能力，应该单独做分支，而不是继续混在这个仓库里。
-
-## 目录结构
-
-```text
-assets/       示例输入规格和示例数据
-scripts/      运行入口、生成后端、报告逻辑、R 校验脚本
-references/   输入要求与后端说明
-tests/        单元测试
-outputs/      运行生成的数据，不纳入版本控制
-reports/      运行生成的报告与 manifest，不纳入版本控制
-```
 
 ## 环境要求
 
@@ -54,23 +37,27 @@ reports/      运行生成的报告与 manifest，不纳入版本控制
   - `simsem`
   - `psych`
 
-Python 依赖见 [requirements-tabular.txt](/Users/regen-bio/CODE/大模型随机性测试/requirements-tabular.txt)。
+安装 Python 依赖：
 
-## 本地运行
+```bash
+pip install -r requirements-tabular.txt
+```
 
-先检查环境：
+## 快速开始
+
+检查环境：
 
 ```bash
 python3 scripts/check_environment.py
 ```
 
-运行基础 SEM 示例：
+运行基础示例：
 
 ```bash
 python3 scripts/orchestrate_request.py assets/fit.sem.json
 ```
 
-运行更严格的压力示例：
+运行更严格的示例：
 
 ```bash
 python3 scripts/orchestrate_request.py assets/fit.sem.stress.json
@@ -87,7 +74,7 @@ docker build \
   -t test-data-skill:latest .
 ```
 
-运行压力示例：
+运行示例：
 
 ```bash
 docker run --rm -it test-data-skill:latest \
@@ -119,57 +106,28 @@ docker run --rm -it test-data-skill:latest \
 - `boolean`
 - `continuous`
 
-示例见：
+可参考：
 
 - [fit.sem.json](/Users/regen-bio/CODE/大模型随机性测试/assets/fit.sem.json)
 - [fit.sem.stress.json](/Users/regen-bio/CODE/大模型随机性测试/assets/fit.sem.stress.json)
 
-## 输出产物
+## 输出结果
 
-每次生成至少会输出三类结果：
+每次生成会输出：
 
-- 生成数据集
+- 数据集
 - 运行报告
 - manifest
 
-manifest 会记录：
+manifest 中会记录：
 
-- 字段级统计
-  - 均值
-  - 方差
-  - 标准差
-  - 最小值
-  - 最大值
-  - 类别分布
-- 请求里的检验目标
-- 阈值
+- 每个字段的均值、方差、标准差、最小值、最大值或类别分布
+- 请求中的检验目标和阈值
 - 目标参数
 - seed
 - 后端
 - 生成参数
 - 迭代历史
-
-## 当前真实能力边界
-
-现在这个项目已经适合公开发布，但应明确标为 `alpha`：
-
-- 它已经能完成一类清晰问题：统计约束下的问卷/量表数据生成
-- 它还不是通用 synthetic data 平台
-- 它还不支持多表关系、时间序列、复杂业务流水、隐私保护生成
-
-## 开发与测试
-
-运行测试：
-
-```bash
-python3 -m unittest discover -s tests
-```
-
-编译检查：
-
-```bash
-env PYTHONPYCACHEPREFIX=/tmp/pycache python3 -m py_compile scripts/*.py tests/*.py
-```
 
 ## 使用边界
 
