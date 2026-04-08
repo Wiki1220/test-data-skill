@@ -1,0 +1,75 @@
+{
+  "name": "fit_sem_stress_demo",
+  "request_text": "Generate 320 survey rows with mediation, moderation, explicit parameter coverage, mixed observed fields, and strict reliability/CFA/bootstrap requirements.",
+  "mode_hint": "fit",
+  "rows": 320,
+  "seed": 29,
+  "max_iterations": 8,
+  "bootstrap_samples": 180,
+  "scale": {"min": 1, "max": 7},
+  "constructs": [
+    {"name": "Predictor", "items": ["x1", "x2", "x3", "x4"], "loadings": [0.86, 0.84, 0.83, 0.82]},
+    {"name": "Mediator", "items": ["m1", "m2", "m3", "m4"], "loadings": [0.87, 0.85, 0.83, 0.81]},
+    {"name": "Moderator", "items": ["w1", "w2", "w3"], "loadings": [0.84, 0.82, 0.81]},
+    {"name": "Outcome", "items": ["y1", "y2", "y3", "y4"], "loadings": [0.88, 0.85, 0.84, 0.82]},
+    {"name": "Climate", "items": ["c1", "c2", "c3"], "loadings": [0.8, 0.78, 0.76]}
+  ],
+  "observed_fields": [
+    {"name": "region", "type": "categorical", "source": "Moderator", "values": ["east", "north", "south", "west"]},
+    {"name": "seniority_band", "type": "ordinal", "source": "Predictor", "min": 1, "max": 5},
+    {"name": "is_manager", "type": "boolean", "source": "Outcome", "true_probability": 0.28},
+    {"name": "income_index", "type": "continuous", "source": "Climate", "coefficient": 0.9, "noise_sd": 0.5}
+  ],
+  "structural_model": {
+    "predictor": "Predictor",
+    "mediator": "Mediator",
+    "moderator": "Moderator",
+    "outcome": "Outcome",
+    "coefficients": {
+      "a": 0.66,
+      "b": 0.52,
+      "c_prime": 0.14,
+      "w_main": 0.22,
+      "interaction": 0.2
+    },
+    "error_sd": {
+      "Mediator": 0.6,
+      "Outcome": 0.65
+    },
+    "correlations": {
+      "Predictor~~Moderator": 0.18,
+      "Predictor~~Climate": 0.24,
+      "Moderator~~Climate": 0.15
+    }
+  },
+  "tests": [
+    "cronbach_alpha",
+    "cfa_fit",
+    "path_significance",
+    "indirect_effect",
+    "interaction_significance",
+    "confidence_interval_width",
+    "parameter_coverage",
+    "bootstrap_stability"
+  ],
+  "target_coefficients": {
+    "Mediator~Predictor": 0.58,
+    "indirect_effect": 0.14,
+    "Outcome~Predictor:Moderator": 0.18
+  },
+  "thresholds": {
+    "cronbach_alpha": 0.8,
+    "cfa_fit": {"cfi_min": 0.93, "tli_min": 0.92, "rmsea_max": 0.06, "srmr_max": 0.05},
+    "path_significance": {"default_max_p": 0.05, "Outcome~Predictor": 0.12},
+    "indirect_effect": {"ci_excludes_zero": true},
+    "interaction_significance": {"max_p": 0.05},
+    "confidence_interval_width": {
+      "indirect_effect": 0.16,
+      "Outcome~Predictor:Moderator": 0.18
+    },
+    "bootstrap_stability": {
+      "indirect_effect": 0.05,
+      "Outcome~Predictor:Moderator": 0.05
+    }
+  }
+}

@@ -1,0 +1,4 @@
+version: 1
+display_name: 测试数据生成skill
+short_description: 面向问卷、量表和 SEM 约束的数据生成与校验流程。
+default_prompt: 生成或校验随机值、结构化测试数据以及受统计约束的数据集；只在信息缺失会阻塞正确性时追问，并在约束冲突时明确说明，不伪造成功结果。

@@ -1,0 +1,11 @@
+{
+  "name": "validate_tabular_demo",
+  "request_text": "Validate an observed tabular dataset.",
+  "mode_hint": "validate",
+  "observed_data_path": "assets/observed_demo.csv",
+  "tests": ["mean_delta", "ks_statistic"],
+  "thresholds": {
+    "mean_delta": 100,
+    "ks_statistic": 0.1
+  }
+}

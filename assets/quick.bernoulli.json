@@ -1,0 +1,11 @@
+{
+  "name": "quick_bernoulli_demo",
+  "request_text": "Return 10 Bernoulli draws with p=0.7",
+  "mode_hint": "quick",
+  "seed": 7,
+  "count": 10,
+  "distribution": {
+    "type": "bernoulli",
+    "p": 0.7
+  }
+}

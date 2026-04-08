@@ -1,0 +1,74 @@
+{
+  "name": "fit_sem_demo",
+  "request_text": "Generate 200 survey rows that satisfy reliability, CFA fit, mediation, moderation, bootstrap CI width, and parameter coverage targets.",
+  "mode_hint": "fit",
+  "rows": 200,
+  "seed": 17,
+  "max_iterations": 6,
+  "bootstrap_samples": 120,
+  "scale": {"min": 1, "max": 5},
+  "constructs": [
+    {"name": "Predictor", "items": ["x1", "x2", "x3"], "loadings": [0.84, 0.86, 0.82]},
+    {"name": "Mediator", "items": ["m1", "m2", "m3"], "loadings": [0.85, 0.83, 0.81]},
+    {"name": "Moderator", "items": ["w1", "w2", "w3"], "loadings": [0.82, 0.84, 0.8]},
+    {"name": "Outcome", "items": ["y1", "y2", "y3"], "loadings": [0.86, 0.84, 0.82]}
+  ],
+  "observed_fields": [
+    {"name": "region", "type": "categorical", "source": "Moderator", "values": ["east", "central", "west"]},
+    {"name": "tenure_band", "type": "ordinal", "source": "Predictor", "min": 1, "max": 4},
+    {"name": "is_key_account", "type": "boolean", "source": "Outcome", "true_probability": 0.35}
+  ],
+  "structural_model": {
+    "predictor": "Predictor",
+    "mediator": "Mediator",
+    "moderator": "Moderator",
+    "outcome": "Outcome",
+    "coefficients": {
+      "a": 0.68,
+      "b": 0.58,
+      "c_prime": 0.16,
+      "w_main": 0.26,
+      "interaction": 0.24
+    },
+    "error_sd": {
+      "Mediator": 0.65,
+      "Outcome": 0.7
+    },
+    "correlations": {
+      "Predictor~~Moderator": 0.2
+    }
+  },
+  "tests": [
+    "cronbach_alpha",
+    "cfa_fit",
+    "path_significance",
+    "indirect_effect",
+    "interaction_significance",
+    "confidence_interval_width",
+    "parameter_coverage",
+    "bootstrap_stability"
+  ],
+  "target_coefficients": {
+    "Mediator~Predictor": 0.62,
+    "indirect_effect": 0.16,
+    "Outcome~Predictor:Moderator": 0.18
+  },
+  "thresholds": {
+    "cronbach_alpha": 0.75,
+    "cfa_fit": {"cfi_min": 0.9, "tli_min": 0.9, "rmsea_max": 0.08, "srmr_max": 0.08},
+    "path_significance": {
+      "default_max_p": 0.05,
+      "Outcome~Predictor": 0.1
+    },
+    "indirect_effect": {"ci_excludes_zero": true},
+    "interaction_significance": {"max_p": 0.05},
+    "confidence_interval_width": {
+      "indirect_effect": 0.45,
+      "Outcome~Predictor:Moderator": 0.7
+    },
+    "bootstrap_stability": {
+      "indirect_effect": 0.12,
+      "Outcome~Predictor:Moderator": 0.2
+    }
+  }
+}

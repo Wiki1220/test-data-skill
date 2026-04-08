@@ -1,0 +1,21 @@
+{
+  "name": "fit_tabular_demo",
+  "request_text": "Fit a synthetic table from observed data and compare distributions.",
+  "mode_hint": "fit",
+  "seed": 13,
+  "rows": 8,
+  "fields": [
+    {"name": "age", "type": "float"},
+    {"name": "income", "type": "float"},
+    {"name": "group", "type": "categorical"}
+  ],
+  "observed_data_path": "assets/observed_demo.csv",
+  "tests": ["mean_delta", "std_delta", "category_distribution_l1", "ks_statistic"],
+  "thresholds": {
+    "mean_delta": 800,
+    "std_delta": 1000,
+    "category_distribution_l1": 0.8,
+    "ks_statistic": 0.8
+  },
+  "output_format": "csv"
+}

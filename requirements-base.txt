@@ -1,0 +1,2 @@
+# Base profile
+# Current core runtime uses only Python standard library.

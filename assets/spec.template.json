@@ -1,0 +1,18 @@
+{
+  "request_text": "Generate 200 survey rows with mediation and moderation requirements.",
+  "mode_hint": "fit",
+  "name": "fit_template",
+  "seed": 42,
+  "rows": 200,
+  "fields": [],
+  "constructs": [],
+  "observed_fields": [],
+  "structural_model": null,
+  "target_coefficients": {},
+  "tests": [],
+  "thresholds": {},
+  "has_observed_data": false,
+  "observed_data_path": null,
+  "output_format": "csv",
+  "notes": []
+}

@@ -1,0 +1,12 @@
+{
+  "name": "validate_sem_demo",
+  "request_text": "Validate survey reliability and CFA fit.",
+  "mode_hint": "validate",
+  "observed_data_path": "assets/observed_survey.csv",
+  "tests": ["cronbach_alpha", "cfa_fit"],
+  "constructs": [
+    {"name": "Satisfaction", "items": ["sat1", "sat2", "sat3"]},
+    {"name": "Trust", "items": ["trust1", "trust2", "trust3"]}
+  ],
+  "lavaan_model": "Satisfaction =~ sat1 + sat2 + sat3\nTrust =~ trust1 + trust2 + trust3"
+}
